@@ -1,0 +1,87 @@
+\chapter{Literature Review}\label{ch:litreview}
+
+\section{Introduction}
+
+Water treatment systems consist of sensors, pumps, valves and other components that are interconnected to preserve water quality. The \textcite{who2020} emphasised the importance of a reliable water supply for drinking, cooking, hygiene, etc. Traditional monitoring helps to identify measurements that are not within a predefined range, but other problems that involve relationships between variables are harder to identify using this method. \textcite{yang2025} explained that sensor noise and the complex behavior of water treatment systems make anomaly detection more challenging.\par\medskip
+
+Machine learning can be used to help identify unusual patterns in sensor data, but that is different from determining the cause or predicting if maintenance is needed. \textcite{li2024} specified that anomaly detection, fault diagnosis and maintenance decisions are related but are different tasks. This review will explore research on water-treatment monitoring, machine-learning anomaly detection and predictive maintenance. It will also examine available datasets, evaluation methods and the limitations of existing approaches to help determine how these techniques can be combined in the proposed system. Additional information like sounds, inspection images and maintenance logs can be used for equipment monitoring if it is relevant to the equipment.\par\medskip
+
+\section{Water Treatment Monitoring and Anomaly Detection}
+
+An important challenge when it comes to monitoring water/wastewater treatment is that many measurements/variables are interdependent and change with operating conditions. \textcite{yang2025} explore AI-based anomaly detection and management in wastewater treatment plants. They identified data quality, sensor noise, the nonlinear behavior of these systems, and their lack of generalized data as important problems that need to be accounted for when creating a monitoring system.\par\medskip
+
+Monitoring systems for equipment also depend on choosing relevant measurements. \textcite{yang2022} reviewed the fault diagnosis of a hydraulic pump, discussing the vibration, temperature, flow and pressure measurements. In addition, \textcite{cheh2024} provided a year of readings from the water-supply system of a university. Measurements included pump power, vibration, pressure and tank levels. The dataset also contained documented maintenance, stoppages and faults. This is relevant to the project, but only some records contain the reason for faults, and the information is limited.\par\medskip
+
+The basic method used for these systems is to compare measurements with predefined limits/ranges. This is simple to implement and works well when examining a variable on its own, but abnormalities can happen even when data is within the correct range (e.g. the pressure reading of a pump can be within range, but its power consumption and vibration show that there is an issue in its operating condition). Machine-learning models can be used to examine the relationships between these variables, but this depends on data quality and accuracy compared to day-to-day operations. However, it is important to compare simpler models to the more complex machine learning ones, as \textcite{schmidl2022} showed that different anomaly detection methods respond differently depending on the type of anomaly.\par\medskip
+
+Other information, like sounds and images, can be used for monitoring and they can identify changes that are harder to reveal using sensor readings. For this project, detection methods using predefined ranges/limits will be compared with machine learning methods, and additional data sources will be investigated when relevant and suitable. In addition, the relevant measurement to an anomaly will be sent with the alert so the user can investigate it themselves, but these alerts will not be treated as confirmed fault diagnoses.\par\medskip
+
+\section{Machine Learning and Predictive Maintenance Techniques}
+
+Different anomaly detection methods have different requirements and strengths. Predefined thresholds can be used for a good baseline, as the behavior is easy to interpret. Supervised learning can classify different types of faults, but there must be enough labelled data for training. If the anomalies are too few or minimally labelled, then unsupervised learning can be used instead. \textcite{mejri2024} investigated unsupervised timestamped anomaly detection and showed the importance of evaluating different models using consistent methods.\par\medskip
+
+Another challenge is predictive maintenance, as detecting anomalies and predicting failure are two completely different tasks. \textcite{li2024} explain that finding the cause of a fault and deciding if maintenance is needed require different information. In addition, \textcite{yang2022} also differentiate between fault diagnosis and predicting failure for hydraulic pumps. This shows that even datasets that contain the current condition of components won't inform a model how long before the component fails, which is important for predictive maintenance.\par\medskip
+
+\textcite{dinten2024} investigated multiple deep learning models using a water-pump dataset, where the predictions made by the models were explained and a system that could work with live sensor data was described. However, the dataset used had a small number of failure events, making it hard to determine if the strong anomaly detection results would lead to strong predictions. \textcite{poulou2026} also investigated this pump dataset, using Random Forest and statistical analysis. They found that the 'broken' and 'recovering' labels for pump operating conditions were hard to interpret, so they were joined into one 'at-risk' label. This study supports the idea that sensor measurements can be used to determine the operating condition of equipment, but the lack of a detailed maintenance history limits what maintenance decisions can be made.\par\medskip
+
+\textcite{gu2025} investigated combining multiple types of information (pump electrical power, vibration, infrared images and acoustic signals) for anomaly detection and diagnosis. Their experiments showed that these sources can complement each other and improve results. \textcite{bruinsma2024} produced a documented dataset about a centrifugal pump that contains vibration and electrical measurements from fault conditions. It is publicly accessible, unlike the one used by Gu et al. (only available on request) and will be useful for investigating the condition of equipment based on measurements.\par\medskip
+
+This project will evaluate separate models on suitable datasets, and combining the results will only happen when the data used refers to the same equipment in the same conditions. Anomaly/fault detection results can support maintenance decisions, but predicting failures/maintenance will require datasets with suitable failure histories.\par\medskip
+
+\section{Datasets and Evaluation Practices}
+
+The datasets chosen for a machine learning project determine what conclusions can be reached. \textcite{cheh2024}'s dataset contains real water supply pump data with documented events (e.g. failures), but sensor files are separate and will have to be aligned to match timestamps. Some events also have minimal descriptions. The ZeMA hydraulic dataset by \textcite{schneider2018} labels the conditions of multiple component types (e.g., pumps, valves, coolers, etc.), but it comes from a hydraulic-oil rig, making it less relevant to this project.\par\medskip
+
+Bruinsma et al.'s (2024) dataset provides vibration and motor electrical measurements from centrifugal pump experiments using controlled faults. This dataset is useful for comparing electrical measurements to mechanical ones, but the tests were not done in a water-treatment plant. MIMII DUE by \textcite{tanabe2021} contains recordings of normal and abnormal pump sounds. This is useful for acoustic investigations, but the sounds cannot be combined with Cheh et al.'s dataset, as they are not matched to the sensor readings. \textcite{kulkarni2026} provide thermal images of motors, but they are not water-treatment specific. \textcite{sela2023} provide drinking water quality sensor readings and maintenance records for the sensors. This could be useful for investigating multimodality, but there are no records for pumps, motors, etc.\par\medskip
+
+Evaluation methods are important to determining a model's true performance. \textcite{kim2022} discussed how point adjustment can inflate the F1-scores of time-series anomaly detection. \textcite{tatbul2018} suggested the use of evaluation metrics that consider how early anomalies are detected and how much of the anomaly is detected (e.g. anomaly lasts 10 minutes but only 1 minute is detected).\par\medskip
+
+For anomaly detection, precision, recall and F1-scores should also be used when possible. Keeping the train-test split time-ordered will have to be considered depending on the dataset. In addition, each task and dataset will be evaluated separately, and when multimodal data is used, the combined model will be compared to the individual ones using the same methods. Maintenance recommendations will be evaluated by comparing them with the documented events. If that is not possible, then predefined events/scenarios will be compared to the maintenance suggestions.\par\medskip
+
+\section{Critical Discussion and Research Gap}\label{sec:gap}
+
+{\begingroup\footnotesize\singlespacing\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.23}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{2.05cm} >{\RaggedRight\arraybackslash}p{2.55cm} >{\RaggedRight\arraybackslash}p{2.45cm} >{\RaggedRight\arraybackslash}p{3.55cm} >{\RaggedRight\arraybackslash}p{3.55cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Approach/method} & \textbf{Data/evaluation} & \textbf{Key findings} & \textbf{Limitations} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Study} & \textbf{Approach/method} & \textbf{Data/evaluation} & \textbf{Key findings} & \textbf{Limitations} \\
+\midrule
+\endhead
+\bottomrule\endfoot
+\textcite{yang2025} & Review of AI anomaly management & Wastewater-treatment research & Data quality, noise and relationships between variables affect detection. & Sensor quality and changing operating conditions make reliable detection difficult. \\
+\addlinespace[2pt]
+\textcite{cheh2024} & Real pump monitoring dataset & University water-supply measurements & Provides sensor readings and documented operating events. & Event records lack precise failure timing and detailed diagnoses. \\
+\addlinespace[2pt]
+\textcite{mejri2024} & Comparison of unsupervised detection methods & Time-series benchmarks & Performance depends on the model, data and evaluation conditions. & Detection performance alone doesn't establish maintenance usefulness. \\
+\addlinespace[2pt]
+\textcite{dinten2024} & Deep-learning models and streaming architecture & Water-pump sensor dataset & Demonstrates detection, explanations and monitoring integration. & Few independent failures limit confidence in advance failure prediction. \\
+\addlinespace[2pt]
+\textcite{poulou2026} & Statistical analysis and Random Forest & Labelled pump operating states & Sensor measurements help distinguish abnormal equipment conditions. & Unclear labels and missing maintenance records limit fault interpretation. \\
+\addlinespace[2pt]
+\textcite{kim2022} & Evaluation of anomaly detection & Time-series benchmarks & Point adjustment can inflate reported F1-scores. & Conventional evaluation can give a misleading impression of model performance. \\
+\addlinespace[2pt]
+\textcite{gu2025} & Multimodal pump fault diagnosis & Power, vibration, sound and thermal images & Different information sources can complement fault detection. & Controlled experiments and unavailable public data limit direct replication. \\
+\addlinespace[2pt]
+\textcite{bruinsma2024} & Centrifugal-pump condition monitoring & Vibration and electrical measurements & Provides matched measurements for investigating different fault conditions. & Controlled faults don't fully represent natural equipment deterioration. \\
+\addlinespace[2pt]
+\textcite{sela2023} & Drinking-water sensor monitoring & Water-quality measurements and maintenance logs & Provides measurements alongside sensor-servicing records & Logs concern monitoring sensors, not pump repairs; their dates and compatibility need checking \\
+\addlinespace[2pt]
+\caption{Comparison of key studies}\label{tab:comparison}\\
+\end{longtable}
+\endgroup}
+
+
+The studies above investigated anomaly detection and predictive maintenance using different methods. \textcite{dinten2024} also investigated model comparisons and discussed deploying a monitoring system. A gap that was found from these studies is the limited information for predicting future equipment failures. The project will investigate how anomaly results and equipment condition can be used to make maintenance decisions and failure prediction will only be investigated when suitable data is available.\par\medskip
+
+Evaluation methods are also an important problem to consider, as \textcite{kim2022} showed that some scoring methods can lead to misleading results in anomaly detection. Machine learning methods will be compared to predefined threshold ones using suitable evaluation methods, including ones like detection time delay when the data allows for it.\par\medskip
+
+Multimodal research (e.g., Gu et al., 2025) shows that different measurements can provide more information about equipment failure, but public sensor, sound, and image datasets usually describe different equipment, so this project will investigate each separately and combine them only when they are compatible.\par\medskip
+
+The aim is to develop a prototype monitoring system to investigate these issues and compare different anomaly detection methods to see how they support maintenance recommendations. Different types of equipment data (sensors, images, sound, etc.) will be considered and possibly combined when suitable. The user will interact with a web dashboard that uses simulated live sensor data (safety decisions will be made by predefined rules). The project will not aim to solve every equipment failure or work on a real water treatment facility.\par\medskip
+
+\section{Conclusion}
+
+The main takeaways from the literature are that machine learning-based anomaly detection and predictive maintenance are highly dependent on the dataset and models used, including the evaluation methods. The separation of these tasks is also emphasized. Using additional data types can provide useful information about the equipment, but combining them will only be useful when the datasets are compatible. This project will aim to investigate and compare detection methods and multimodal combinations to assess how their results can support maintenance decisions. The exact methodology will be discussed in chapter 3.\par\medskip

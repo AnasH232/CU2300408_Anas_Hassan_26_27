@@ -1,0 +1,91 @@
+\chapter{Project Proposal}\label{ch:proposal}
+
+\section{Background and Context}
+
+Water treatment infrastructure relies on sensors, valves, pumps, and other components to function consistently. The failure of these components can stop the process, increase maintenance costs, and cause issues for people who rely on the water supply. Traditional monitoring tends to use predefined limits to determine when there is an issue with the components but might not find problems when it involves multiple measurements. This is highlighted by \textcite{yang2025}, while \textcite{cheh2024} showed the importance of monitoring water pump operation conditions.\par\medskip
+
+\section{Problem Statement and Research Gap}
+
+An important problem in water-treatment monitoring is detecting problems in the components early enough to support maintenance decisions to minimize issues caused by component failure. Faults can result in abnormal changes in component vibration, power consumption, temperature, etc. (e.g. a pump's pressure can be in the normal range but could be consuming an abnormal amount of power).\par\medskip
+
+Using additional information such as maintenance records, pump sounds and component inspection images can provide useful supporting information to the data, but the main problem in using them is that they are not always available for the same equipment. This project will investigate how using different sources of equipment information can help support anomaly detection and maintenance decisions.\par\medskip
+
+\section{Aim, Objectives and Research Question(s)}\label{sec:objectives}
+
+\noindent\textbf{Aim:} To develop an AI-assisted water-treatment monitoring system prototype that uses sensor data and investigates additional data sources like maintenance records, acoustic signals and inspection images to detect anomalies and produce maintenance suggestions.\par\medskip
+
+\noindent\textbf{O1:} Investigate suitable datasets and methods for anomaly detection, predictive maintenance and multimodal monitoring\par\medskip
+
+\noindent\textbf{O2:} Develop and compare multiple anomaly detection models against traditional predefined methods\par\medskip
+
+\noindent\textbf{O3:} Investigate how maintenance decisions can be supported by using anomaly detection, equipment conditions and maintenance records\par\medskip
+
+\noindent\textbf{O4:} Integrate models into a web dashboard with simulated live data and predefined safety rules\par\medskip
+
+\noindent\textbf{O5:} Evaluate anomaly detection results, maintenance recommendation quality, the contribution of using multimodality and the prototype itself\par\medskip
+
+\noindent\textbf{RQ1:} How effective are machine learning methods at detecting abnormal equipment behavior compared to predefined detection methods?\par\medskip
+
+\noindent\textbf{RQ2:} How can anomaly detection results and additional equipment information be used to support maintenance decisions?\par\medskip
+
+\section{Value and Beneficiaries}
+
+This system can benefit multiple groups:\par
+\begin{itemize}[leftmargin=2.1em,itemsep=1pt]
+
+  \item Maintenance Engineers: Equipment that needs inspection/repair can be identified earlier, and the maintenance work required can be prioritized
+
+  \item Plant Operators: Can monitor operating conditions and investigate abnormal readings from information provided
+
+  \item Water Treatment Companies: Unexpected interruptions to the system/equipment could be reduced. Maintenance planning and purchasing spare parts can be supported by the system.
+
+  \item Communities/Households: Indirectly benefit from more reliable water services
+
+  \item Essential Services and Businesses: Hospitals, schools and businesses that depend on stable water supplies could face fewer disruptions from equipment failure
+
+  \item Government and Regulatory Bodies: Can use the monitoring records for future infrastructure planning
+
+  \item Environment: Improved equipment monitoring can reduce water losses and unnecessary energy usage
+
+\end{itemize}
+
+\section{Scope and Deliverables}
+
+This project will use simulated live communication with public datasets to create a monitoring prototype, where sensors will be the main data source, with maintenance information, acoustic recordings, and inspection images possibly investigated where the data is suitable. Unrelated datasets will not be combined, so the multimodal investigation could be kept separate from the main prototype if required.\par\medskip
+
+The deliverables of this project will be trained anomaly detection models, a maintenance recommendation component, a web dashboard with simulated live data and an evaluation report. The prototype will not be connected to a real water treatment facility.\par\medskip
+
+\section{Work Packages and Time Plan}
+
+The project will be completed over 24 weeks, where research, design, implementation, testing and documentation will all occur. The first weeks will start with research and literature review. Multimodality will be investigated during the data preparation stage. The models will be developed in stages, while testing and documentation will happen throughout the whole project, not just at the end of the timeline.\par\medskip
+
+{\begingroup\footnotesize\singlespacing\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.23}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.9cm} >{\RaggedRight\arraybackslash}p{2.2cm} >{\RaggedRight\arraybackslash}p{4.75cm} >{\RaggedRight\arraybackslash}p{4.15cm} >{\RaggedRight\arraybackslash}p{1.1cm}@{}}
+\toprule
+\textbf{WP} & \textbf{Work package} & \textbf{Main tasks} & \textbf{Output} & \textbf{Weeks} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{WP} & \textbf{Work package} & \textbf{Main tasks} & \textbf{Output} & \textbf{Weeks} \\
+\midrule
+\endhead
+\bottomrule\endfoot
+WP1 & Research and proposal & Define problem, write literature review & Project proposal and literature review & 1--5 \\
+\addlinespace[2pt]
+WP2 & System design & Design architecture and monitoring interface & System design and implementation plan & 4--7 \\
+\addlinespace[2pt]
+WP3 & Data preparation & Select datasets, check data quality and compatibility, and prepare training and testing sets & Prepared datasets & 7--10 \\
+\addlinespace[2pt]
+WP4 & Anomaly detection & Compare threshold-based and ML methods. Investigate suitable additional data sources & Evaluated anomaly detection models & 9--15 \\
+\addlinespace[2pt]
+WP5 & Predictive maintenance & Develop condition assessment and maintenance recommendations using available evidence & Predictive maintenance component & 12--18 \\
+\addlinespace[2pt]
+WP6 & System integration & Integrate selected models, maintenance information, dashboard and simulated data communication & Integrated monitoring prototype & 15--20 \\
+\addlinespace[2pt]
+WP7 & Testing and evaluation & Evaluate detection, maintenance advice, optional multimodal comparisons and safety functions & Testing and evaluation results & 19--22 \\
+\addlinespace[2pt]
+WP8 & Documentation and final submission & Complete the final report, review evaluation results, prepare the presentation and submit the project & Final report and presentation & 21--24 \\
+\addlinespace[2pt]
+\caption{Work packages and time plan (see Appendix~\ref{app:gantt} for the Gantt chart)}\label{tab:wp}\\
+\end{longtable}
+\endgroup}
